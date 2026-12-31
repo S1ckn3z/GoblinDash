@@ -69,4 +69,8 @@ Only your character name and your best scores, sent through hidden in-game addon
 
 ***
 
-Artwork made with an AI image model and turned into pixel art by scripts. The banners and pictures are rendered previews.
+### About the artwork
+
+Goblin Dash is also an experiment: what can AI image models that run on your own PC do today? The worlds, enemies and characters started as images from a local model on a home graphics card, with no cloud service. Scripts then turned them into animated pixel art.
+
+The banners and pictures on this page are rendered previews.
