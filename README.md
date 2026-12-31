@@ -2,7 +2,7 @@
 
 [![Check](https://github.com/S1ckn3z/GoblinDash/actions/workflows/check.yml/badge.svg)](https://github.com/S1ckn3z/GoblinDash/actions/workflows/check.yml)
 
-**A pixel-art jump and run for your flights in World of Warcraft Forever.** The window opens when you take off, shows your route and the time left, and one press of Space sends your goblin running.
+Long flight ahead? **Goblin Dash is an endless runner minigame for your flight paths in World of Warcraft Forever.** Talk to a flight master, take off, and a small arcade game opens with your route and the time left. One press of Space sends your goblin running, so every taxi ride becomes a chance for a new high score.
 
 ![All eight worlds, played by the autopilot from the test suite](docs/images/goblin-dash.gif)
 
