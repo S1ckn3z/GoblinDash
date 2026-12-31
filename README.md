@@ -31,7 +31,7 @@ English and German.
 
 ## Install
 
-Get it on [CurseForge](https://www.curseforge.com/projects/1923602), or copy the `GoblinDash` folder into `World of Warcraft\_forever_\Interface\AddOns` and restart the game.
+Get it on [CurseForge](https://www.curseforge.com/projects/1923602) or from the [releases](https://github.com/S1ckn3z/GoblinDash/releases), or copy the `GoblinDash` folder into `World of Warcraft\_forever_\Interface\AddOns` and restart the game.
 
 Found a bug? [Open an issue](https://github.com/S1ckn3z/GoblinDash/issues/new/choose). All changes are in the [changelog](CHANGELOG.md).
 
@@ -59,7 +59,7 @@ python -I tools/release.py   # builds dist/GoblinDash-<version>.zip
 ### Release
 
 1. Raise the version in `GoblinDash/Core.lua` and `GoblinDash/GoblinDash.toc`, and add a section to `CHANGELOG.md`.
-2. Push a matching tag, for example `v1.0.0`. GitHub checks the addon, builds the package and uploads it to CurseForge.
+2. Push a matching tag, for example `v1.0.0`. GitHub checks the addon, builds the package, uploads it to CurseForge and creates the release here.
 
 Versions with `test` or `alpha` in their name are uploaded as alpha, `beta` as beta.
 

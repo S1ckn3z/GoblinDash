@@ -1,6 +1,6 @@
 name: Release
 
-# A tag like v1.0.0 checks the addon, builds the package and uploads it to CurseForge.
+# A tag like v1.0.0 checks the addon, builds the package, uploads it to CurseForge and creates the GitHub release.
 # Started by hand it does the same without the upload.
 on:
   push:
@@ -19,6 +19,8 @@ jobs:
   release:
     needs: check
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # for the GitHub release
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -34,3 +36,15 @@ jobs:
           CURSEFORGE_PROJECT: ${{ vars.CURSEFORGE_PROJECT }}
           DRY_RUN: ${{ github.ref_type != 'tag' && '1' || '' }}
         run: sh tools/upload.sh
+      - name: Release notes
+        run: |
+          ver=$(sed -n 's/^## Version: //p' GoblinDash/GoblinDash.toc)
+          awk -v h="## $ver" '$0 == h { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          cat notes.md
+      - name: GitHub release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case $GITHUB_REF_NAME in *alpha* | *beta* | *test*) pre=--prerelease ;; *) pre= ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --title "Goblin Dash ${GITHUB_REF_NAME#v}" --notes-file notes.md $pre
