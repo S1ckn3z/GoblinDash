@@ -1,5 +1,7 @@
 # Goblin Dash
 
+[![Check](https://github.com/S1ckn3z/GoblinDash/actions/workflows/check.yml/badge.svg)](https://github.com/S1ckn3z/GoblinDash/actions/workflows/check.yml)
+
 **A pixel-art jump and run for your flights in World of Warcraft Forever.** The window opens when you take off, shows your route and the time left, and one press of Space sends your goblin running.
 
 ![All eight worlds, played by the autopilot from the test suite](docs/images/goblin-dash.gif)
@@ -30,6 +32,8 @@ English and German.
 ## Install
 
 Get it on [CurseForge](https://www.curseforge.com/projects/1923602), or copy the `GoblinDash` folder into `World of Warcraft\_forever_\Interface\AddOns` and restart the game.
+
+Found a bug? [Open an issue](https://github.com/S1ckn3z/GoblinDash/issues/new/choose). All changes are in the [changelog](CHANGELOG.md).
 
 ## Repository
 

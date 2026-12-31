@@ -1,0 +1,28 @@
+name: Something is broken
+description: Report a bug in Goblin Dash
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead? A screenshot helps.
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Where?
+      options: [During a flight, Free play, Rankings, Characters, Options, Somewhere else]
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Version
+      description: Shown in the addon list or on the CurseForge file
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Error message
+      description: Type /console scriptErrors 1, make it happen again and paste the text here. Remove character names you do not want to share.
+      render: text
