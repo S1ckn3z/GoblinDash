@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.4.0-test
+## 1.0.0
 
-Test version on the way to 1.0.0.
+First release.
 
 - Jump and run during flights, with route, flight time and time left. Free play at any time.
 - Power-ups: magnet, shield, double coins, rocket boots.

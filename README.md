@@ -29,7 +29,7 @@ English and German.
 
 ## Install
 
-Copy the `GoblinDash` folder into `World of Warcraft\_forever_\Interface\AddOns` and restart the game. A CurseForge page is on its way.
+Get it on [CurseForge](https://www.curseforge.com/projects/1923602), or copy the `GoblinDash` folder into `World of Warcraft\_forever_\Interface\AddOns` and restart the game.
 
 ## Repository
 
