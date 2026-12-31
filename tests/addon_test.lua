@@ -451,7 +451,7 @@ test("Buttons: text fits, even if the font is loaded later", function()
 end)
 
 test("Data: broken file, new rules, top 3, log limit, mapping of worlds", function()
-	local c = Mock.New(Mock.NewBus(), { name = { "A" }, db = { settings = { sound = "ja" }, top = 5, coins = "x" } })
+	local c = Mock.New(Mock.NewBus(), { name = { "A" }, version = "1.0.0-test", db = { settings = { sound = "ja" }, top = 5, coins = "x" } })
 	eq(c.ns.db.settings.sound, true) eq(#c.ns.db.top, 0) eq(c.ns.db.coins, 0)
 	for _, s in ipairs({ 10, 40, 20, 30, 40 }) do c.ns.Scores.Submit({ score = s, coins = 1 }) end
 	eq(#c.ns.db.top, 3) eq(c.ns.db.top[1].score, 40) eq(c.ns.db.top[3].score, 30) eq(c.ns.db.coins, 5)
