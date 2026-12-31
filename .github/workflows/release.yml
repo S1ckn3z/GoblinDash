@@ -1,0 +1,36 @@
+name: Release
+
+# A tag like v1.0.0 checks the addon, builds the package and uploads it to CurseForge.
+# Started by hand it does the same without the upload.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: release
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tag matches the addon version
+        if: github.ref_type == 'tag'
+        run: |
+          grep -qxF "## Version: ${GITHUB_REF_NAME#v}" GoblinDash/GoblinDash.toc || { echo "::error::Tag $GITHUB_REF_NAME does not match the version in GoblinDash.toc"; exit 1; }
+      - name: Build
+        run: python3 tools/release.py
+      - name: CurseForge
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          CURSEFORGE_PROJECT: ${{ vars.CURSEFORGE_PROJECT }}
+          DRY_RUN: ${{ github.ref_type != 'tag' && '1' || '' }}
+        run: sh tools/upload.sh

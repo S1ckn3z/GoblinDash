@@ -1,0 +1,5 @@
+{
+  "flavors": ["forever"],
+  "ignore": ["tests/", ".tools/", "privat/", "tools/"],
+  "globals": { "write": ["GoblinDash_OnCompartmentClick"] }
+}

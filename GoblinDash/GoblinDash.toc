@@ -1,0 +1,29 @@
+## Interface: 16001
+## Title: Goblin Dash
+## Notes: A jump and run for your flights. /gdash
+## Notes-deDE: Ein Jump and Run für deine Flüge. /gdash
+## Author: S1ckn3z
+## Version: 0.4.0-test
+## X-License: All Rights Reserved
+## IconTexture: Interface\AddOns\GoblinDash\Art\icon.tga
+## SavedVariables: GoblinDashDB
+## AddonCompartmentFunc: GoblinDash_OnCompartmentClick
+
+Locales\enUS.lua
+Locales\deDE.lua
+Core.lua
+FlightData.lua
+Worlds.lua
+Game\Atlas.lua
+Game\World.lua
+Game\Render.lua
+Figures.lua
+Scores.lua
+Flight.lua
+Channel.lua
+Sync.lua
+UI\Window.lua
+UI\Ranking.lua
+UI\Figures.lua
+Minimap.lua
+Options.lua

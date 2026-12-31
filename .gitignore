@@ -1,0 +1,12 @@
+# Local only
+privat/
+raw/
+__pycache__/
+reference/
+build/
+dist/
+.release/
+.tools/
+node_modules/
+.env
+*.log
