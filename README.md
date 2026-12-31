@@ -31,7 +31,7 @@ English and German.
 
 ## Install
 
-Get it on [CurseForge](https://www.curseforge.com/projects/1923602) or from the [releases](https://github.com/S1ckn3z/GoblinDash/releases), or copy the `GoblinDash` folder into `World of Warcraft\_forever_\Interface\AddOns` and restart the game.
+Get it on [CurseForge](https://www.curseforge.com/wow/addons/goblin-dash) or from the [releases](https://github.com/S1ckn3z/GoblinDash/releases), or copy the `GoblinDash` folder into `World of Warcraft\_forever_\Interface\AddOns` and restart the game.
 
 Found a bug? [Open an issue](https://github.com/S1ckn3z/GoblinDash/issues/new/choose). All changes are in the [changelog](CHANGELOG.md).
 
