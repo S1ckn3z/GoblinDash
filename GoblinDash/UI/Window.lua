@@ -317,8 +317,8 @@ end
 
 local function updateHeader()
 	local flight = ns.Flight.current
-	if flight then
-		local elapsed, total = ns.Flight.Progress()
+	local elapsed, total = ns.Flight.Progress()
+	if flight and elapsed then
 		win.route:SetText(flight.name)
 		if total then
 			win.time:SetText(L.FLIGHT_TIME:format(ns.Clock(total), ns.Clock(total - elapsed)))
