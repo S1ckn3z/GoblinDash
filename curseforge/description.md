@@ -1,10 +1,10 @@
-![Long flight? Start running.](LINK-1-HELLO)
+![Long flight? Start running.](https://i.imgur.com/Ebudaz0.gif)
 
 Long flight ahead? **Goblin Dash** turns it into a jump and run. The window opens when you take off, shows your route and the time left, and one press of Space sends your goblin running.
 
 Not flying? Type **/gdash** or click the minimap button and play anywhere.
 
-![Jump. Duck. Grab coins.](LINK-2-PLAY)
+![Jump. Duck. Grab coins.](https://i.imgur.com/DtWQlOh.gif)
 
 ### How to play
 
@@ -12,13 +12,13 @@ Not flying? Type **/gdash** or click the minimap button and play anywhere.
 *   **Duck:** S or right click, for everything that flies at your head.
 *   **Score:** 10 points per second and 10 per coin. It gets faster as you go.
 
-![Eight worlds to run through](LINK-3-WORLDS)
+![Eight worlds to run through](https://i.imgur.com/D4v7b5Q.gif)
 
 ### Eight worlds
 
 Savanna, green farmland, night elf forest, snow, plague lands, desert, jungle and fire lands, each with its own enemies. You see the world you are flying to, or the zone you are standing in.
 
-![Rocket boots included](LINK-4-POWERS)
+![Rocket boots included](https://i.imgur.com/AsUVWez.gif)
 
 ### Four power-ups
 
@@ -27,13 +27,13 @@ Savanna, green farmland, night elf forest, snow, plague lands, desert, jungle an
 *   **Double coins:** every coin counts twice.
 *   **Rocket boots:** fly over everything for a moment.
 
-![Eleven characters](LINK-5-CHARACTERS)
+![Eleven characters](https://i.imgur.com/peFqOru.gif)
 
 ### Eleven characters
 
 Spend your coins on ten more runners, from a frosty goblin to a chicken, an orc and a murloc. They only change your look and never give an advantage. Your coins are shared by all your WoW characters.
 
-![Beat your whole guild](LINK-6-RANKING)
+![Beat your whole guild](https://i.imgur.com/GM1Bmku.gif)
 
 ### Records and rankings
 
