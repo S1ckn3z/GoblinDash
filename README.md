@@ -8,7 +8,7 @@ Long flight ahead? **Goblin Dash is an endless runner minigame for your flight p
 
 This project is also an experiment: **how far do you get with image AI that runs entirely on your own PC?** Every world, enemy and character started as an image from a small open model on a home graphics card, with no cloud service and no cost per image. Scripts then turned those images into clean, animated pixel art. All prompts, seeds and scripts are in this repository, and [docs/artwork.md](docs/artwork.md) shows every step, including what did not work.
 
-![One parrot image becomes a four-frame flying animation](docs/images/sprite-steps.png)
+[![How the artwork was made: try it yourself in your browser](docs/images/artwork-banner.gif)](https://s1ckn3z.github.io/en/goblin-dash/)
 
 ## The game
 
@@ -28,6 +28,85 @@ This project is also an experiment: **how far do you get with image AI that runs
 | Rankings, characters, options | `/gdash rank`, `/gdash figures`, `/gdash options` |
 
 English and German.
+
+## How the artwork was made
+
+Every character starts with one sentence. Pick one to see the real prompt and what the scripts make of it:
+
+<details open>
+<summary><b>Parrot</b></summary>
+
+> Pixel art game sprite, large crisp square pixels, bold dark outline, limited palette, flat cel shading. A colorful red, yellow and blue macaw parrot with angry eyes flying to the left, strict side view, both wings raised high up above the back. Isolated and centered on a solid flat magenta #FF00FF background, no shadow, no text.
+
+Seed 386. The wings are cut out and folded down by a script, because the model never managed “wings down”.
+
+![Parrot: from the raw image to the finished sprite](docs/images/steps-parrot.gif)
+
+</details>
+
+<details>
+<summary><b>Dragon</b></summary>
+
+> Pixel art game sprite, large crisp square pixels, bold dark outline, limited palette, flat cel shading. A small black dragon whelp with orange belly, horns, long tail and big leathery wings with red membranes flying to the left, strict side view, both wings raised high up above the back. Isolated and centered on a solid flat magenta #FF00FF background, no shadow, no text.
+
+Seed 406. Same trick with the wings. Its dark body was lifted afterwards, otherwise you could not see it in the fire lands.
+
+![Dragon: from the raw image to the finished sprite](docs/images/steps-dragon.gif)
+
+</details>
+
+<details>
+<summary><b>Ghoul</b></summary>
+
+> Pixel art game sprite, large crisp square pixels, bold dark outline, limited palette, flat cel shading. A hunched skinny ghoul, grey-green rotten skin, long claws, exposed ribs, ragged brown pants, wide open jaw, running to the left with a long stride, full body, strict side view facing left. Isolated and centered on a solid flat magenta #FF00FF background, no shadow, no text.
+
+Seed 345. Here the legs are cut out and moved under the body.
+
+![Ghoul: from the raw image to the finished sprite](docs/images/steps-ghoul.gif)
+
+</details>
+
+<details>
+<summary><b>Snowman</b></summary>
+
+> Pixel art game sprite, large crisp square pixels, bold dark outline, limited palette, flat cel shading. A grumpy snowman with a dwarven iron helmet, long red braided beard, coal eyes, stick arms and a small axe, short and stocky, front view. Isolated and centered on a solid flat magenta #FF00FF background, no shadow, no text.
+
+Seed 324. An obstacle, so it just stands there.
+
+![Snowman: from the raw image to the finished sprite](docs/images/steps-snowman.gif)
+
+</details>
+
+<details>
+<summary><b>Cauldron</b></summary>
+
+> Pixel art game sprite, large crisp square pixels, bold dark outline, limited palette, flat cel shading. A black iron cauldron on three legs bubbling over with glowing green plague slime, bones sticking out, short and stocky, front view. Isolated and centered on a solid flat magenta #FF00FF background, no shadow, no text.
+
+Seed 344. Another obstacle, from the plague lands.
+
+![Cauldron: from the raw image to the finished sprite](docs/images/steps-cauldron.gif)
+
+</details>
+
+<details>
+<summary><b>Tree stump</b></summary>
+
+> Pixel art game sprite, large crisp square pixels, bold dark outline, limited palette, flat cel shading. An evil living tree stump with a carved angry face, glowing green eyes, two short thorny branches as arms, purple leaves on top, short and stocky, front view. Isolated and centered on a solid flat magenta #FF00FF background, no shadow, no text.
+
+Seed 304. Stands in the night forest and is not happy about it.
+
+![Tree stump: from the raw image to the finished sprite](docs/images/steps-stump.gif)
+
+</details>
+
+<details>
+<summary><b>How one parrot image learns to fly</b></summary>
+
+![One parrot image becomes a four-frame flying animation](docs/images/sprite-steps.png)
+
+</details>
+
+Want to do this yourself? The [interactive page](https://s1ckn3z.github.io/en/goblin-dash/) has a step-by-step guide with the programs and the model, and [docs/artwork.md](docs/artwork.md) explains the scripts, including what did not work.
 
 ## Install
 
