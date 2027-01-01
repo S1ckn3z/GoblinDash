@@ -26,7 +26,11 @@ The game does not tell addons how long a flight takes. `tools/flightdata.py` cal
 
 Players send each other their name and best scores through hidden addon messages. The name comes from the game, not from the message, and impossible scores are dropped.
 
-The realm ranking uses a chat channel. A full channel looks normal but delivers nothing, so the addon waits for its own message to come back. If it does not, it moves on to the next channel name. It keeps at least four of the 20 channel slots free. Sharing can be turned off in the options.
+Within a guild, scores are also passed on, so you see members you were never online with. Each player reports themselves first. Then one client after the other adds whatever is still missing from the best 20 of all time and of the week. Every score carries the time of the player's own last report, and the newest one wins. Names that are not in the guild list are dropped, and former members disappear. A passed-on score could be faked, which is why friends and realm only accept direct reports.
+
+On a busy realm the ten best always answer a newcomer, plus about ten of the others. Anyone who sends more than 20 messages a minute is ignored for ten minutes.
+
+The realm ranking uses a chat channel. A full channel looks normal but delivers nothing, so the addon sends a message after every join and waits for it to come back. If it does not, it moves on to the next channel name. It keeps at least four of the 20 channel slots free. Sharing can be turned off in the options.
 
 ## Combat
 

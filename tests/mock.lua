@@ -223,7 +223,9 @@ function Mock.New(bus, opt)
 	local function dispatch(kind, sameGroup, prefix, text)
 		for _, o in ipairs(bus.clients) do
 			if sameGroup(o) and o.registered == prefix then
-				o:Fire("CHAT_MSG_ADDON", prefix, text, kind, c.fullName, "", 0, 0, "", 0)
+				local function arrive() o:Fire("CHAT_MSG_ADDON", prefix, text, kind, c.fullName, "", 0, 0, "", 0) end
+				-- Our own message comes back from the server, never while we are still sending
+				if o == c then c.timers[#c.timers + 1] = { at = c.now + 0.1, fn = arrive } else arrive() end
 			end
 		end
 	end
@@ -234,6 +236,13 @@ function Mock.New(bus, opt)
 	end
 	G.IsInGuild = function() return opt.guild ~= nil end
 	G.GetGuildInfo = function() return opt.guild end
+	-- Guild list: bus.roster[guild] = { names }, otherwise empty (not loaded)
+	local function roster() return opt.guild and (bus.roster or {})[opt.guild] or {} end
+	G.GetNumGuildMembers = function() return #roster(), 0, 0 end
+	G.GetGuildRosterInfo = function(i) return roster()[i] end
+	G.C_GuildInfo = { GuildRoster = function()
+		c.timers[#c.timers + 1] = { at = c.now + 1, fn = function() c:Fire("GUILD_ROSTER_UPDATE", false) end }
+	end }
 	G.C_ChatInfo = {
 		RegisterAddonMessagePrefix = function(p) assert(#p <= 16) c.registered = p return 0 end,
 		InChatMessagingLockdown = function() return c.lockdown or false end,

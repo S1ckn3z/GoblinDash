@@ -227,7 +227,7 @@ test("Exchange: guild, realm, friends, names with spaces", function()
 	eq(names(b, "guild"), "Berta Blitz=900, Zinni Sprocket=500")
 	assert(a.ns.Channel.echoes > 0, "own message comes back")
 	-- only name (from the game) and score are shared
-	for _, m in ipairs(a.sent) do assert(m:match("^%u+:S|2|%d+|%d+$") or m:match("^%u+:H|2$"), m) end
+	for _, m in ipairs(a.sent) do assert(m:match("^%u+:S|2|%d+|%d+$") or m:match("^%u+:H|2$") or m:match("^GUILD:L|2|"), m) end
 	-- Display
 	a.ns.Window.Open() a.ns.Window.ShowRanking("realm")
 	has(a:Texts(), "Berta Blitz") has(a:Texts(), "Zinni Sprocket (du)")
@@ -318,6 +318,124 @@ test("Realm channel: silent, refused, password, left by hand, battleground, many
 	for i = 1, 12 do f.channels[i] = "K" .. i end
 	f:Run(20, 10) eq(f.channels[13], "GoblinDashNet")
 	for _, x in ipairs({ a, b, c, d, e, f }) do clean(x) end
+end)
+
+local function best(c, n, week) local x = c.ns.Scores.Char(c.fullName) x.best, x.week = n, week or n end
+local function list(c, scope, week)
+	local o = {}
+	for i, x in ipairs(c.ns.Sync.List(scope, week)) do o[i] = x.name .. "=" .. x.score end
+	return table.concat(o, ", ")
+end
+local function run(seconds, ...) for _ = 1, seconds do for _, c in ipairs({ ... }) do c:Run(1, 5) end end end
+local function count(c, pattern) local n = 0 for _, m in ipairs(c.sent) do if m:find(pattern) then n = n + 1 end end return n end
+local function logout(bus, c) for i, x in ipairs(bus.clients) do if x == c then table.remove(bus.clients, i) end end end
+local function recv(c, text, kind, from) c:Fire("CHAT_MSG_ADDON", "GoblinDash1", text, kind or "GUILD", from) end
+
+test("Guild: scores of offline members are passed on", function()
+	local bus = Mock.NewBus()
+	bus.roster = { Zug = { "Anna Alt", "Berta Blitz", "Cora", "Dora" } }
+	local a, b = Mock.New(bus, { name = { "Anna", "Alt" }, guild = "Zug" }), Mock.New(bus, { name = { "Berta", "Blitz" }, guild = "Zug" })
+	local d = Mock.New(bus, { name = { "Dora" }, guild = "Zug" })
+	best(a, 500, 300) best(b, 200)
+	run(150, a, b, d) -- long enough that everyone may answer again
+	logout(bus, a)
+	b.sent, d.sent = {}, {}
+	local c = Mock.New(bus, { name = { "Cora" }, guild = "Zug", server = b.server })
+	run(180, b, c, d)
+	eq(list(c, "guild"), "Anna Alt=500, Berta Blitz=200") eq(list(c, "guild", true), "Anna Alt=300, Berta Blitz=200")
+	eq(count(b, "^GUILD:L.*Anna") + count(d, "^GUILD:L.*Anna"), 1, "what one passes on, the other leaves out")
+	run(600, b, c, d) -- on the realm everyone pauses ten minutes between answers
+	eq(list(c, "realm"), "Berta Blitz=200", "realm only direct reports")
+	-- passed on again by somebody who only knows it from others, with the time of the original report
+	eq(c.ns.db.ranks["guild:Zug:Everlook"]["Anna Alt"].seen, b.ns.db.ranks["guild:Zug:Everlook"]["Anna Alt"].seen)
+	-- a list cannot replace a newer report, one's own score or the time of the future
+	local now = math.floor(b.server)
+	recv(b, "L|2|Anna Alt:9999:1:5;Berta Blitz:9999:1:" .. now .. ";Dora:9999:1:" .. now + 5000, nil, "Dora")
+	eq(list(b, "guild"), "Anna Alt=500, Berta Blitz=200")
+	-- a newer one does, but the player's own report always wins
+	recv(b, "L|2|Anna Alt:800:1:" .. now, nil, "Dora") eq(list(b, "guild"), "Anna Alt=800, Berta Blitz=200")
+	recv(b, "S|2|600|10", nil, "Anna Alt") eq(list(b, "guild"), "Anna Alt=600, Berta Blitz=200")
+	-- strangers, nonsense, other ways
+	for _, t in ipairs({ "L|2|Fremd:900:1:" .. now, "L|2|", "L|2|;;", "L|2|Dora:x:1:1", "L|1|Dora:5:1:" .. now, "L|2|Dora:5:9:" .. now }) do recv(b, t, nil, "Dora") end
+	recv(b, "L|2|Dora:900:1:" .. now, "CHANNEL", "Dora")
+	eq(list(b, "guild"), "Anna Alt=600, Berta Blitz=200")
+	-- reported before the weekly reset: no weekly score
+	recv(b, "L|2|Dora:900:900:" .. now - 8 * 86400, nil, "Cora")
+	eq(list(b, "guild"), "Dora=900, Anna Alt=600, Berta Blitz=200") eq(list(b, "guild", true), "Berta Blitz=200, Anna Alt=10")
+	for _, x in ipairs({ a, b, c, d }) do clean(x) end
+end)
+
+test("Guild: a long list goes out in parts, only the best 20", function()
+	local bus = Mock.NewBus()
+	local b = Mock.New(bus, { name = { "B" }, guild = "Zug" })
+	run(20, b)
+	for i = 1, 60 do recv(b, "S|2|" .. 100 + i .. "|" .. 61 - i, nil, "Langer Name" .. i) end
+	local c = Mock.New(bus, { name = { "C" }, guild = "Zug", server = b.server })
+	run(120, b, c)
+	eq(#c.ns.Sync.List("guild"), 40, "20 of all time and 20 of the week")
+	eq(c.ns.Sync.List("guild")[20].name, "Langer Name41") eq(c.ns.Sync.List("guild", true)[20].name, "Langer Name20")
+	for _, m in ipairs(b.sent) do assert(#m <= 250 + 6, #m) end
+	clean(b) clean(c)
+end)
+
+test("Guild: former members disappear, but only with a complete list; joining later", function()
+	local bus = Mock.NewBus()
+	local a = Mock.New(bus, { name = { "Anna", "Alt" }, guild = "Zug" })
+	best(a, 5) run(20, a)
+	recv(a, "S|2|70|5", nil, "Weg") recv(a, "S|2|60|5", nil, "Berta Blitz") recv(a, "S|2|50|5", nil, "Neu")
+	a.server = a.server + 7200
+	recv(a, "S|2|50|5", nil, "Neu")
+	local function roster(names) bus.roster = { Zug = names } a:Fire("GUILD_ROSTER_UPDATE", true) a:Run(3, 5) end
+	roster({}) eq(#a.ns.Sync.List("guild"), 4, "not loaded")
+	roster({ "Berta Blitz", "Karl" }) eq(#a.ns.Sync.List("guild"), 4, "without ourselves")
+	roster({ "Anna Alt", "Berta Blitz", Mock.SECRET }) eq(#a.ns.Sync.List("guild"), 4, "secret")
+	roster({ "Anna-Alt", "Berta Blitz-Everlook" })
+	eq(list(a, "guild"), "Berta Blitz=60, Neu=50, Anna Alt=5", "just heard: stays, even if the list is behind")
+	-- joined after logging in: ask right away
+	local opt = { name = { "Cora" }, server = a.server }
+	local c = Mock.New(bus, opt)
+	run(30, a, c) opt.guild = "Zug" c:Fire("PLAYER_GUILD_UPDATE", "player")
+	run(150, a, c)
+	has(list(c, "guild"), "Anna Alt=5") has(list(c, "guild"), "Berta Blitz=60")
+	clean(a) clean(c)
+end)
+
+test("Realm: reload in a silent channel, own queue, flood, few answers on a busy realm", function()
+	local bus = Mock.NewBus() bus.silent = { GoblinDashNet = true }
+	for _, points in ipairs({ 100, 0 }) do
+		local a = Mock.New(bus, { name = { "A" } }) best(a, points)
+		a:Run(60, 5) has(a.ns.Sync.Status()[2], "GoblinDashNet2 (funktioniert)")
+		logout(bus, a)
+		local b = Mock.New(bus, { name = { "A" }, db = a.ns.db, server = a.server }) b.channels = a.channels
+		b:Run(60, 5) has(b.ns.Sync.Status()[2], "GoblinDashNet2 (funktioniert)") clean(b)
+		logout(bus, b)
+	end
+	-- only the realm channel is throttled: guild goes on, the realm message follows later
+	local g = Mock.New(Mock.NewBus(), { name = { "G" }, guild = "Zug" }) best(g, 5) g:Run(60, 5)
+	local send, blocked = g.env.C_ChatInfo.SendAddonMessage, true
+	g.env.C_ChatInfo.SendAddonMessage = function(p, t, kind, to) if blocked and kind == "CHANNEL" then return 8 end return send(p, t, kind, to) end
+	g.sent = {}
+	for i = 1, 3 do best(g, 5 + i) g.ns.Sync.ShareOwn() g:Run(10, 5) end
+	eq(count(g, "^GUILD:S"), 3) eq(count(g, "^CHANNEL"), 0)
+	blocked = false g:Run(10, 5) eq(count(g, "^CHANNEL:S|2|8|"), 1)
+	-- flood: ignored for ten minutes, others are not
+	for i = 1, 100 do recv(g, "S|2|" .. 100 + i .. "|5", "CHANNEL", "Flut") end
+	recv(g, "S|2|50|5", "CHANNEL", "Ruhig") eq(list(g, "realm"), "Flut=120, Ruhig=50, G=8")
+	g:Run(700, 2) recv(g, "S|2|300|5", "CHANNEL", "Flut") has(list(g, "realm"), "Flut=300")
+	-- busy realm: the best always answer, the others rarely
+	local function answers(points)
+		local n = 0
+		for _ = 1, 30 do
+			local c = Mock.New(Mock.NewBus(), { name = { "C" } }) best(c, points) c:Run(30, 2)
+			for i = 1, 200 do recv(c, "S|2|" .. 100 + i .. "|" .. i, "CHANNEL", "N" .. i) end
+			c.now = c.now + 700 c.sent = {}
+			recv(c, "H|2", "CHANNEL", "Neu") c:Run(62, 2)
+			n = n + math.min(1, count(c, "^CHANNEL:S")) clean(c)
+		end
+		return n
+	end
+	eq(answers(1000), 30) local few = answers(50) assert(few < 12, few)
+	clean(g)
 end)
 
 test("Power-ups in the window: message, sound, display, coin account", function()

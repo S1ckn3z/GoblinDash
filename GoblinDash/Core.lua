@@ -2,7 +2,7 @@
 local ADDON, ns = ...
 local L = ns.L
 
-ns.VERSION = "1.0.0"
+ns.VERSION = "1.1.0-test"
 ns.TEST = ns.VERSION:find("test", 1, true) ~= nil -- only test versions write the test log
 local LOG_LIMIT = 600
 
@@ -191,7 +191,8 @@ ns.On("PLAYER_LOGIN", function()
 	local version, build, _, interface = GetBuildInfo()
 	local _, second = UnitName("player")
 	ns.Log("START", ns.VERSION, "game", version, build, interface, GetLocale(), "Regeln", ns.World.RULES,
-		"Name zweiteilig", second ~= nil and second ~= "", "Projekt", WOW_PROJECT_ID)
+		"Name zweiteilig", second ~= nil and second ~= "", "Projekt", WOW_PROJECT_ID,
+		"Realmname vorhanden", (GetRealmName() or "") ~= "")
 	for _, fn in ipairs(ns.starters) do
 		ns.Safe(fn)
 	end

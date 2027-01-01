@@ -49,7 +49,7 @@ Spend your coins on ten more runners, from a frosty goblin to a chicken, an orc 
 
 ### What is shared
 
-Only your character name and your best scores, sent through hidden in-game addon messages. For the realm ranking the addon joins the chat channel *GoblinDashNet*, which uses one of your 20 channel slots. Turn either one off in the options.
+Only your character name and your best scores, sent through hidden in-game addon messages. Within your guild the addon also passes on the scores of other members, so that you see players who are offline. For the realm ranking the addon joins the chat channel *GoblinDashNet*, which uses one of your 20 channel slots. Turn either one off in the options.
 
 ### Commands
 
