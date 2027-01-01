@@ -3,7 +3,7 @@
 ## Notes: A jump and run for your flights. /gdash
 ## Notes-deDE: Ein Jump and Run für deine Flüge. /gdash
 ## Author: S1ckn3z
-## Version: 1.1.0-test
+## Version: 1.1.0
 ## X-License: All Rights Reserved
 ## X-Curse-Project-ID: 1923602
 ## IconTexture: Interface\AddOns\GoblinDash\Art\icon.tga

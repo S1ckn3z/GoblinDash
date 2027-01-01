@@ -2,7 +2,7 @@
 local ADDON, ns = ...
 local L = ns.L
 
-ns.VERSION = "1.1.0-test"
+ns.VERSION = "1.1.0"
 ns.TEST = ns.VERSION:find("test", 1, true) ~= nil -- only test versions write the test log
 local LOG_LIMIT = 600
 
